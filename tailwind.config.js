@@ -4,13 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#050505',
-        panel: '#0D0D0F',
-        primary: '#F4F4F1',
-        muted: '#8E8E88',
+        bg: '#000000',
+        panel: '#08080A',
+        surface: '#0E0E11',
+        primary: '#F5F5F7',
+        muted: '#8E8E93',
         accent: '#C8FF3D',
         hairline: 'rgba(255, 255, 255, 0.08)',
-        'hairline-strong': 'rgba(255, 255, 255, 0.22)',
+        'hairline-strong': 'rgba(255, 255, 255, 0.2)',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
@@ -19,23 +20,23 @@ export default {
       },
       fontSize: {
         hero: [
-          'clamp(3rem, 8vw, 7rem)',
+          'clamp(2.1rem, 3.7vw, 3.45rem)',
           {
-            lineHeight: '0.96',
-            letterSpacing: '-0.02em',
+            lineHeight: '1.08',
+            letterSpacing: '-0.025em',
             fontWeight: '600',
           },
         ],
         section: [
-          'clamp(2rem, 4vw, 3.25rem)',
+          'clamp(1.75rem, 3vw, 2.5rem)',
           {
-            lineHeight: '1.08',
+            lineHeight: '1.12',
             letterSpacing: '-0.02em',
             fontWeight: '600',
           },
         ],
         body: [
-          '1rem',
+          '0.975rem',
           {
             lineHeight: '1.65',
           },
@@ -44,13 +45,9 @@ export default {
       maxWidth: {
         content: '1200px',
       },
-      spacing: {
-        18: '4.5rem',
-        22: '5.5rem',
-      },
       boxShadow: {
-        'accent-glow': '0 8px 28px -6px rgba(200, 255, 61, 0.35)',
-        'panel-lift': '0 20px 50px -20px rgba(0, 0, 0, 0.85)',
+        'accent-glow': '0 8px 24px -6px rgba(200, 255, 61, 0.32)',
+        'panel-lift': '0 18px 44px -18px rgba(0, 0, 0, 0.9)',
       },
       transitionDuration: {
         150: '150ms',
@@ -64,7 +61,7 @@ export default {
         },
       },
       animation: {
-        marquee: 'marquee 32s linear infinite',
+        marquee: 'marquee 34s linear infinite',
       },
     },
   },

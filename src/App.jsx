@@ -6,24 +6,27 @@ import {
   useDeviceProfile,
   usePrefersReducedMotion,
 } from './hooks/usePrefersReducedMotion'
+import { PortfolioProvider } from './context/PortfolioContext'
 import Loader from './components/Loader'
 import Cursor from './components/Cursor'
 import HeroScene from './components/HeroScene'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Marquee from './components/Marquee'
+import SkillsExperience from './components/SkillsExperience'
 import Work from './components/Work'
 import Services from './components/Services'
 import Process from './components/Process'
-import SkillsExperience from './components/SkillsExperience'
 import About from './components/About'
 import Testimonials from './components/Testimonials'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import AdminAuthModal from './components/AdminAuthModal'
+import AdminDashboard from './components/AdminDashboard'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export default function App() {
+function PortfolioShell() {
   const reducedMotion = usePrefersReducedMotion()
   const { isLowEnd, hasFinePointer } = useDeviceProfile()
 
@@ -40,12 +43,11 @@ export default function App() {
     setHeroReady(true)
   }, [])
 
-  // Smooth scroll with Lenis + GSAP ScrollTrigger sync
   useEffect(() => {
     if (reducedMotion) return
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     })
@@ -66,7 +68,6 @@ export default function App() {
     }
   }, [reducedMotion])
 
-  // Global scroll progress driving continuous 3D camera/object drift
   useEffect(() => {
     if (reducedMotion) return
 
@@ -82,13 +83,11 @@ export default function App() {
     return () => trigger.kill()
   }, [reducedMotion])
 
-  // Pause continuous 3D frameloop when hero is off-screen or document is hidden
   useEffect(() => {
     const heroEl = heroRef.current
     if (!heroEl) return
 
     let inViewport = true
-
     const syncVisibility = () => {
       setHeroInView(inViewport && !document.hidden)
     }
@@ -110,9 +109,16 @@ export default function App() {
     }
   }, [])
 
-  // Active section highlight for sticky navbar
   useEffect(() => {
-    const sectionIds = ['hero', 'work', 'services', 'process', 'about', 'contact']
+    const sectionIds = [
+      'hero',
+      'skills',
+      'work',
+      'services',
+      'process',
+      'about',
+      'contact',
+    ]
     const observers = []
 
     sectionIds.forEach((id) => {
@@ -147,15 +153,14 @@ export default function App() {
   )
 
   return (
-    <div className="relative min-h-screen bg-bg text-primary">
+    <div className="relative min-h-screen bg-black text-primary">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-bg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-black"
       >
         Skip to content
       </a>
 
-      {/* Subtle 3.5% film-grain noise overlay */}
       <div
         aria-hidden="true"
         className="film-grain pointer-events-none fixed inset-0 z-30"
@@ -187,19 +192,30 @@ export default function App() {
           onNavigate={handleNavigate}
         />
         <Marquee />
+        <SkillsExperience reducedMotion={reducedMotion} />
         <Work
           allowTilt={hasFinePointer && !reducedMotion}
           reducedMotion={reducedMotion}
         />
         <Services />
         <Process reducedMotion={reducedMotion} />
-        <SkillsExperience />
         <About />
         <Testimonials />
         <Contact />
       </main>
 
       <Footer onNavigate={handleNavigate} />
+
+      <AdminAuthModal reducedMotion={reducedMotion} />
+      <AdminDashboard reducedMotion={reducedMotion} />
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <PortfolioProvider>
+      <PortfolioShell />
+    </PortfolioProvider>
   )
 }

@@ -1,43 +1,38 @@
 # Md Fazle Azim — Web Developer & Shopify Specialist Portfolio
 
-Single-page developer portfolio built with React, Vite, Tailwind CSS, React Three Fiber (`Three.js` + `@react-three/drei`), GSAP ScrollTrigger, Framer Motion, and Lenis.
+Black-minimalist developer portfolio built with React, Vite, Tailwind CSS, React Three Fiber (`Three.js`), GSAP ScrollTrigger, Framer Motion, Lenis, and a built-in authenticated Admin CMS.
 
 ## Local Development
 
 ```bash
-npm install
-npm run dev
+npm.cmd install
+npm.cmd run dev
 ```
 
 ## Production Build & Preview
 
 ```bash
-npm run build
-npm run preview
+npm.cmd run build
+npm.cmd run preview
 ```
+
+## Admin Authentication & Live Content/Image Editor
+
+Click **Login** in the navbar (or **Admin Login** in the footer, or press `Ctrl+Shift+A`) to open the Admin Portal:
+
+- **Default login (first-time setup):** `admin@fazleazim.dev` / `admin1234`
+- **Custom build-time credentials (optional):** set `VITE_ADMIN_EMAIL` and `VITE_ADMIN_PASS` in `.env` before building.
+- **Change password anytime:** inside Admin → **Security & Export** tab (stored as a SHA-256 hash).
+- **Persistence:** Text edits save to `localStorage` and uploaded images auto-compress to WebP and persist in `IndexedDB`. Use **Export Backup JSON** to back up or transfer your content.
+
+## Image Slots (`public/images/`)
+
+- `nav-avatar.webp` — Navbar circular headshot (editable in Admin → Hero & Photos)
+- `hero-portrait.webp` — Hero banner side portrait (editable in Admin → Hero & Photos)
+- `about-portrait.webp` — About section portrait (editable in Admin → Hero & Photos)
+- `project-khamarbari.webp` — Khamar Bari live site screenshot (`https://khamarbari-e49d.vercel.app/`, editable in Admin → Projects)
 
 ## Deploy to Vercel / Netlify
 
-- **Vercel:** Import the repository; framework preset is auto-detected as `Vite`, build command `npm run build`, output directory `dist`. No extra configuration required.
-- **Netlify:** Connect repository; build command `npm run build`, publish directory `dist`. No extra configuration required.
-
-## Placeholder Replacement Checklist
-
-Search for `REPLACE:` across `src/data.js` and components, and swap the following items before publishing:
-
-- [ ] **Email address** in `src/data.js` (`CONTACT_INFO.email` and `CONTACT_INFO.emailHref`, e.g. `mailto:you@domain.com`)
-- [ ] **GitHub profile URL** in `src/data.js` (`CONTACT_INFO.githubLabel` and `CONTACT_INFO.githubHref`)
-- [ ] **Contact form endpoint** in `src/data.js` (`SITE_CONFIG.formspreeEndpoint` — create a Formspree form or wire EmailJS in `src/components/Contact.jsx`)
-- [ ] **CV PDF file** at `public/cv.pdf` (replace the placeholder PDF with your real CV)
-- [ ] **Navbar circular headshot** at `public/images/nav-avatar.webp` (1:1 ratio, ~80x80+ WebP)
-- [ ] **About section portrait** at `public/images/about-portrait.webp` (separate image/crop from the navbar headshot)
-- [ ] **Project card mockups (3 unique WebP files)**:
-  - `public/images/project-shopify-main.webp`
-  - `public/images/project-agri.webp`
-  - `public/images/project-fitness.webp`
-- [ ] **Shopify modal carousel screenshots (3 unique WebP files)**:
-  - `public/images/shopify-slide-1.webp`
-  - `public/images/shopify-slide-2.webp`
-  - `public/images/shopify-slide-3.webp`
-- [ ] **Project live & repo links** in `src/data.js` (`Smart Agriculture Platform` and `Fitness Tracker (MERN)` `[LIVE URL]` and `[GITHUB URL]`)
-- [ ] **Testimonials (optional)**: replace `TESTIMONIALS_PLACEHOLDER` in `src/data.js` with real verified quotes and set `SHOW_TESTIMONIALS = true`
+- **Vercel:** Import `fazleazim48-commits/azim-portfolio` — Vite preset auto-detected (`npm run build`, output `dist`).
+- **Netlify:** Build command `npm run build`, publish directory `dist` (or drag `dist/` to Netlify Drop).

@@ -1,30 +1,31 @@
 import { useState } from 'react'
-import { PROJECTS } from '../data'
+import { usePortfolio } from '../context/PortfolioContext'
 import SplitHeading from './SplitHeading'
 import ProjectCard from './ProjectCard'
 import ProjectModal from './ProjectModal'
 
 export default function Work({ allowTilt, reducedMotion }) {
+  const { data } = usePortfolio()
   const [selectedProject, setSelectedProject] = useState(null)
 
   return (
-    <section id="work" className="section-padding relative z-10">
+    <section id="work" className="section-padding relative z-10 border-b border-hairline">
       <div className="section-container">
-        <div className="mb-12 flex flex-col justify-between gap-4 border-b border-hairline pb-8 md:mb-16 md:flex-row md:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-4 md:mb-12 md:flex-row md:items-end">
           <div>
-            <p className="mono-label text-accent">01 / WORK</p>
+            <p className="mono-label text-accent">02 / SELECTED WORK</p>
             <SplitHeading
-              text="Selected Work"
-              className="mt-3 font-display text-section font-semibold tracking-tight text-primary"
+              text="Featured Project"
+              className="mt-2.5 font-display text-section font-semibold text-primary"
             />
           </div>
           <p className="max-w-md text-sm leading-relaxed text-muted">
-            Production Shopify builds alongside full-stack React and MERN web applications. Select any project to inspect role, stack, and deliverables.
+            Live production work shipped end-to-end. Additional client builds and admin additions can be managed anytime via the Admin portal.
           </p>
         </div>
 
-        <div className="flex flex-col gap-8 md:gap-10">
-          {PROJECTS.map((project, index) => (
+        <div className="flex flex-col gap-8">
+          {data.projects.map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}
