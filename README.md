@@ -20,7 +20,6 @@ npm.cmd run preview
 
 Click **Login** in the navbar (or **Admin Login** in the footer, or press `Ctrl+Shift+A`) to open the Admin Portal:
 
-- **Default login (first-time setup):** `admin@fazleazim.dev` / `admin1234`
 - **Custom build-time credentials (optional):** set `VITE_ADMIN_EMAIL` and `VITE_ADMIN_PASS` in `.env` before building.
 - **Change password anytime:** inside Admin → **Security & Export** tab (stored as a SHA-256 hash).
 - **Persistence:** Text edits save to `localStorage` and uploaded images auto-compress to WebP and persist in `IndexedDB`. Use **Export Backup JSON** to back up or transfer your content.

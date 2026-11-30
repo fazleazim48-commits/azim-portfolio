@@ -85,7 +85,7 @@ export default function AdminDashboard({ reducedMotion }) {
   const [notice, setNotice] = useState('')
   const [newSkillText, setNewSkillText] = useState({})
   const [secForm, setSecForm] = useState({
-    email: adminEmail || 'admin@fazleazim.dev',
+    email: adminEmail || 'fazleazim48@gmail.com',
     password: '',
   })
 

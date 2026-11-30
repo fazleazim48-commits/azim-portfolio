@@ -1,10 +1,10 @@
-const AUTH_CRED_KEY = 'azim_admin_credentials_v1'
-const AUTH_SESSION_KEY = 'azim_admin_session_v1'
+const AUTH_CRED_KEY = 'azim_admin_credentials_v2'
+const AUTH_SESSION_KEY = 'azim_admin_session_v2'
 
 const DEFAULT_EMAIL = (
-  import.meta.env.VITE_ADMIN_EMAIL || 'admin@fazleazim.dev'
+  import.meta.env.VITE_ADMIN_EMAIL || 'fazleazim48@gmail.com'
 ).toLowerCase()
-const DEFAULT_PASS = import.meta.env.VITE_ADMIN_PASS || 'admin1234'
+const DEFAULT_PASS = import.meta.env.VITE_ADMIN_PASS || 'azim123'
 
 export async function sha256Hex(value) {
   const bytes = new TextEncoder().encode(value)
@@ -12,15 +12,6 @@ export async function sha256Hex(value) {
   return Array.from(new Uint8Array(digest))
     .map((b) => b.toString(16).padStart(2, '0'))
     .join('')
-}
-
-export function hasCustomCredentials() {
-  return Boolean(localStorage.getItem(AUTH_CRED_KEY))
-}
-
-export function getDefaultHint() {
-  if (hasCustomCredentials()) return null
-  return { email: DEFAULT_EMAIL, password: DEFAULT_PASS }
 }
 
 export async function verifyAdminCredentials(emailInput, passwordInput) {
@@ -77,7 +68,7 @@ export function getStoredSession() {
 export function createSession(email) {
   const session = {
     email,
-    expiresAt: Date.now() + 1000 * 60 * 60 * 24 * 7, // 7 days
+    expiresAt: Date.now() + 1000 * 60 * 60 * 24 * 7,
   }
   localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session))
   return session

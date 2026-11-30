@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Lock, X } from 'lucide-react'
 import { usePortfolio } from '../context/PortfolioContext'
-import { getDefaultHint } from '../utils/auth'
 
 export default function AdminAuthModal({ reducedMotion }) {
   const { authModalOpen, setAuthModalOpen, login } = usePortfolio()
@@ -10,8 +9,6 @@ export default function AdminAuthModal({ reducedMotion }) {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
-
-  const defaultHint = getDefaultHint()
 
   useEffect(() => {
     if (!authModalOpen) return
@@ -100,7 +97,7 @@ export default function AdminAuthModal({ reducedMotion }) {
                   autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@fazleazim.dev"
+                  placeholder="Enter admin email"
                   className="w-full rounded-xl border border-hairline bg-bg px-4 py-2.5 text-sm text-primary placeholder:text-muted/60 focus:border-accent focus:outline-none"
                 />
               </div>
@@ -131,29 +128,6 @@ export default function AdminAuthModal({ reducedMotion }) {
                 >
                   {error}
                 </p>
-              )}
-
-              {defaultHint && (
-                <div className="rounded-xl border border-hairline bg-bg px-3.5 py-3 text-xs text-muted">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-accent">
-                    First-time login
-                  </span>
-                  <p className="mt-1">
-                    Email: <code className="text-primary">{defaultHint.email}</code>
-                    <br />
-                    Password: <code className="text-primary">{defaultHint.password}</code>
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEmail(defaultHint.email)
-                      setPassword(defaultHint.password)
-                    }}
-                    className="mt-2 font-mono text-[11px] uppercase tracking-[0.06em] text-accent underline underline-offset-4 hover:text-primary"
-                  >
-                    Autofill default credentials
-                  </button>
-                </div>
               )}
 
               <button

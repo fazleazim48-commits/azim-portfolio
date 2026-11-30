@@ -36,8 +36,8 @@ export const DEFAULT_PORTFOLIO_DATA = {
   contact: {
     phone: '01618506709',
     phoneHref: 'tel:+8801618506709',
-    email: '[EMAIL — replace in Admin or src/data.js]',
-    emailHref: '',
+    email: 'fazleazim48@gmail.com',
+    emailHref: 'mailto:fazleazim48@gmail.com',
     linkedin: 'https://www.linkedin.com/in/fazle-azim/',
     githubLabel: '[ADD GITHUB LINK]',
     githubHref: '',
